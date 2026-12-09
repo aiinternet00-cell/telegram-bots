@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegram-боты для малого бизнеса и блогеров</title>
+  <meta name="description" content="Создаю Telegram-ботов для записи клиентов и подарков за подписку. Работает 24/7, запуск за 2–5 дней.">
+  <meta name="theme-color" content="#07080c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232AABEE'/%3E%3Cpath d='M8 15.5l14-5.5-2.3 12-4.4-3.4-2.3 2.2.3-3.5 5.6-5.1-7 4.3z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__glow bg__glow--1"></div>
+    <div class="bg__glow bg__glow--2"></div>
+    <div class="bg__grid"></div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3.5 11.6l15.6-6c.7-.3 1.4.2 1.2 1.2l-2.7 12.6c-.2.9-.7 1.1-1.4.7l-4-3-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.4-.5-.2l-9.1 5.8-3.9-1.2c-.9-.3-.9-.9.2-1.4z" fill="currentColor"/></svg>
+        </span>
+        <span>BotStudio</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#benefits">Выгоды</a>
+        <a href="#demo">Демо</a>
+        <a href="#process">Как работаем</a>
+        <a href="#pricing">Цены</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--small btn--ghost header__cta">Написать</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Первый экран -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <div class="pill reveal">
+            <span class="pill__dot"></span>
+            Принимаю новые проекты
+          </div>
+          <h1 class="hero__title reveal">Telegram-бот, который <span class="gradient-text">записывает клиентов</span> вместо вас</h1>
+          <p class="hero__lead reveal">Делаю ботов для салонов, мастеров и блогеров. Клиент сам выбирает услугу, мастера и время — а вы получаете готовую запись без звонков и бесконечных переписок.</p>
+          <div class="hero__actions reveal">
+            <a href="#demo" class="btn btn--primary">
+              Попробовать демо
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--glass">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3.5 11.6l15.6-6c.7-.3 1.4.2 1.2 1.2l-2.7 12.6c-.2.9-.7 1.1-1.4.7l-4-3-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.4-.5-.2l-9.1 5.8-3.9-1.2c-.9-.3-.9-.9.2-1.4z" fill="currentColor"/></svg>
+              Написать в Telegram
+            </a>
+          </div>
+          <ul class="hero__stats reveal">
+            <li><strong>24/7</strong><span>принимает записи</span></li>
+            <li><strong>2–5 дней</strong><span>до запуска</span></li>
+            <li><strong>Ничего не нужно устанавливать</strong><span>всё в Telegram</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal reveal--scale">
+          <div class="phone" id="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <div class="chat__head">
+                <svg class="chat__back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+                <div class="chat__avatar">M</div>
+                <div>
+                  <div class="chat__name">Monna Beauty</div>
+                  <div class="chat__status" id="chatStatus">бот</div>
+                </div>
+              </div>
+              <div class="chat__body" id="chatBody"></div>
+              <div class="chat__input">
+                <span>Сообщение</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-card--a">
+            <div class="float-card__icon float-card__icon--green">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </div>
+            <div><b>Новая запись</b><span>Маникюр · завтра 14:00</span></div>
+          </div>
+          <div class="float-card float-card--b">
+            <div class="float-card__icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div><b>03:12 ночи</b><span>бот всё равно ответил</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Выгоды -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Выгоды</span>
+          <h2>Вы занимаетесь делом.<br>Бот — клиентами.</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Работает 24/7</h3>
+            <p>Принимает записи ночью, в выходные и пока вы с клиентом. Никто не уйдёт к конкуренту из-за того, что вы не ответили вовремя.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <h3>Запуск за 2–5 дней</h3>
+            <p>Без долгих ТЗ и созвонов. Вы рассказываете про услуги и график — через несколько дней бот уже принимает клиентов.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            </div>
+            <h3>Без звонков и переписок</h3>
+            <p>Клиент сам выбирает услугу, мастера и удобное время. Вам приходит готовая запись с именем и телефоном.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Демо -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Демо</span>
+          <h2>Попробуйте сами — прямо сейчас</h2>
+          <p>Это живые боты. Откройте в Telegram и пройдите путь клиента.</p>
+        </div>
+        <div class="grid grid--2">
+          <article class="demo-card reveal">
+            <div class="demo-card__glow"></div>
+            <div class="demo-card__top">
+              <div class="icon-box icon-box--lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8.5 14.5l2 2 4-4"/></svg>
+              </div>
+              <span class="tag">Для бизнеса</span>
+            </div>
+            <h3>Бот записи для салона</h3>
+            <p>Выбор услуги, мастера, даты и свободного времени. Напоминания клиенту и уведомления администратору.</p>
+            <ul class="checks">
+              <li>Каталог услуг с ценами</li>
+              <li>Свободные слоты в реальном времени</li>
+              <li>Напоминание за день до визита</li>
+            </ul>
+            <a href="https://t.me/monna_beauty_salon_bot" target="_blank" rel="noopener" class="btn btn--primary btn--block">
+              Открыть демо
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </article>
+          <article class="demo-card demo-card--violet reveal">
+            <div class="demo-card__glow"></div>
+            <div class="demo-card__top">
+              <div class="icon-box icon-box--lg icon-box--violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+              </div>
+              <span class="tag tag--violet">Для блогеров</span>
+            </div>
+            <h3>Подарок за подписку</h3>
+            <p>Бот проверяет подписку на канал и автоматически выдаёт гайд, чек-лист или промокод. Подписчики растут сами.</p>
+            <ul class="checks">
+              <li>Автопроверка подписки на канал</li>
+              <li>Выдача файла или промокода</li>
+              <li>База подписчиков для рассылок</li>
+            </ul>
+            <a href="https://t.me/podarok_demo_bot" target="_blank" rel="noopener" class="btn btn--violet btn--block">
+              Открыть демо
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Для кого -->
+    <section class="section" id="audience">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Для кого</span>
+          <h2>Для тех, кто работает с людьми</h2>
+        </div>
+        <div class="audience">
+          <div class="aud reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+            <h3>Салоны красоты</h3>
+            <p>Несколько мастеров, разные услуги и графики — всё в одном боте.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div>
+            <h3>Барбершопы</h3>
+            <p>Запись к конкретному барберу на удобное время в два касания.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <h3>Частные мастера</h3>
+            <p>Маникюр, брови, массаж, ресницы — личный администратор без зарплаты.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h11l3 5h2v4"/><path d="M5 13h16"/></svg></div>
+            <h3>Автосервисы</h3>
+            <p>Запись на ремонт, шиномонтаж и ТО без звонков в мастерскую.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="icon-box icon-box--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+            <h3>Блогеры</h3>
+            <p>Лид-магниты за подписку, рост канала и база для прогревов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Как работаем -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Как работаем</span>
+          <h2>Четыре шага до запуска</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Заявка</h3>
+            <p>Пишете в Telegram, рассказываете о бизнесе: услуги, мастера, график.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Настройка</h3>
+            <p>Собираю бота под вас: тексты, кнопки, расписание, уведомления.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Проверка</h3>
+            <p>Вы тестируете бота сами, я вношу правки до полного «нравится».</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Запуск</h3>
+            <p>Бот работает. Ставите ссылку в профиль — и клиенты записываются.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Цены -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Цены</span>
+          <h2>Прозрачно и без сюрпризов</h2>
+        </div>
+        <div class="pricing">
+          <article class="price reveal">
+            <h3>Бот подписки</h3>
+            <p class="price__desc">Для блогеров: подарок за подписку на канал</p>
+            <div class="price__value">3 000 ₽</div>
+            <ul class="checks">
+              <li>Проверка подписки на канал</li>
+              <li>Выдача подарка: гайд, промокод, файл</li>
+              <li>Статистика</li>
+            </ul>
+            <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--glass btn--block">Написать</a>
+          </article>
+          <article class="price price--featured reveal">
+            <div class="price__badge">Популярный</div>
+            <h3>Бот записи</h3>
+            <p class="price__desc">Для салонов, мастеров и сервисов</p>
+            <div class="price__value">7 000 ₽</div>
+            <ul class="checks">
+              <li>Любое количество услуг и мастеров</li>
+              <li>Расписание</li>
+              <li>Уведомления владельцу</li>
+              <li>Админ-панель</li>
+              <li>Прайс и контакты</li>
+            </ul>
+            <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--primary btn--block">Написать</a>
+          </article>
+          <article class="price reveal">
+            <h3>Поддержка</h3>
+            <p class="price__desc">Чтобы бот работал стабильно</p>
+            <div class="price__value"><span>от</span> 500 ₽<small>/мес</small></div>
+            <div class="price__perk">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+              Первый месяц бесплатно
+            </div>
+            <ul class="checks">
+              <li>Бот работает круглосуточно</li>
+              <li>Мелкие правки включены</li>
+            </ul>
+            <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--glass btn--block">Написать</a>
+          </article>
+        </div>
+        <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="pricing__custom reveal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <span>Нужна своя функция? <b>Напишите — посчитаю цену заранее</b></span>
+          <svg class="pricing__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6.1 Скидка за отзыв -->
+    <section class="section section--promo" id="discount">
+      <div class="container">
+        <div class="promo reveal">
+          <div class="promo__glow promo__glow--1"></div>
+          <div class="promo__glow promo__glow--2"></div>
+          <div class="promo__head">
+            <span class="promo__badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+              Скидка 20% за отзыв
+            </span>
+            <h2 class="promo__title">Ваше мнение — <span class="gradient-text gradient-text--warm">наш главный двигатель</span></h2>
+          </div>
+          <ol class="promo__steps">
+            <li class="promo__step">
+              <div class="promo__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </div>
+              <span class="promo__num">Шаг 1</span>
+              <p>Заказываете бота со&nbsp;скидкой&nbsp;20%</p>
+            </li>
+            <li class="promo__step">
+              <div class="promo__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 17h.01M12 17h.01"/></svg>
+              </div>
+              <span class="promo__num">Шаг 2</span>
+              <p>Пользуетесь им неделю</p>
+            </li>
+            <li class="promo__step">
+              <div class="promo__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg>
+              </div>
+              <span class="promo__num">Шаг 3</span>
+              <p>Пишете пару предложений, как он вам помогает</p>
+            </li>
+          </ol>
+          <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--warm btn--lg promo__btn">
+            Хочу скидку
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow">Вопросы</span>
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+          <div class="faq__item reveal">
+            <button class="faq__q" aria-expanded="false">
+              Сколько времени занимает создание бота?
+              <span class="faq__icon"></span>
+            </button>
+            <div class="faq__a"><div><p>Обычно 2–5 дней. Простой бот подписки — 1–2 дня, бот записи с несколькими мастерами — до 5 дней. Точный срок назову после короткого разговора о вашей задаче.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" aria-expanded="false">
+              Нужно ли что-то устанавливать мне или клиентам?
+              <span class="faq__icon"></span>
+            </button>
+            <div class="faq__a"><div><p>Нет. Бот работает внутри Telegram, который уже есть у ваших клиентов. Хостинг и техническую часть я беру на себя — вам нужна только ссылка на бота.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" aria-expanded="false">
+              Можно ли потом поменять услуги и цены?
+              <span class="faq__icon"></span>
+            </button>
+            <div class="faq__a"><div><p>Да. Услуги, цены, мастера и график можно менять в любой момент. На поддержке мелкие правки делаю бесплатно — просто напишите, что изменить.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" aria-expanded="false">
+              Что будет, если бот сломается?
+              <span class="faq__icon"></span>
+            </button>
+            <div class="faq__a"><div><p>Бот работает на надёжном сервере с мониторингом. Если что-то пойдёт не так, на тарифе поддержки я быстро всё исправлю — часто раньше, чем вы заметите.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Финальный CTA -->
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta__glow"></div>
+          <h2>Готовы перестать<br>записывать клиентов вручную?</h2>
+          <p>Напишите мне в Telegram — обсудим задачу и запустим бота уже на этой неделе.</p>
+          <a href="https://t.me/sniper_w" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3.5 11.6l15.6-6c.7-.3 1.4.2 1.2 1.2l-2.7 12.6c-.2.9-.7 1.1-1.4.7l-4-3-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.4-.5-.2l-9.1 5.8-3.9-1.2c-.9-.3-.9-.9.2-1.4z" fill="currentColor"/></svg>
+            Написать в Telegram
+          </a>
+          <span class="cta__handle">@sniper_w</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> BotStudio — Telegram-боты для бизнеса</span>
+      <a href="https://t.me/sniper_w" target="_blank" rel="noopener">@sniper_w</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
